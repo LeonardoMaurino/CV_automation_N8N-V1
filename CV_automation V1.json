@@ -1,0 +1,786 @@
+{
+  "name": "CV_automation V1",
+  "nodes": [
+    {
+      "parameters": {
+        "model": "llama-3.3-70b-versatile",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        -944,
+        320
+      ],
+      "id": "d5436253-d69f-4c1c-a7e2-fff7354baf65",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "fnUTh3w95TrIHNlX",
+          "name": "Groq account"
+        }
+      },
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "5319fa54-7ecb-487b-8942-9fc05c0c1e37",
+              "leftValue": "={{ $json.text }}",
+              "rightValue": "true",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.3,
+      "position": [
+        -640,
+        144
+      ],
+      "id": "a568554b-95b0-495e-a9dd-3c70153c8ab7",
+      "name": "Filter",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "model": "llama-3.3-70b-versatile",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        -400,
+        272
+      ],
+      "id": "c1e4d42b-8755-472a-9f76-2fd0e229b997",
+      "name": "Groq Chat Model1",
+      "credentials": {
+        "groqApi": {
+          "id": "fnUTh3w95TrIHNlX",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "folderId": "default",
+        "title": "=CV - Leonardo - {{ $('scraped jobs1').item.json.companyName }}"
+      },
+      "type": "n8n-nodes-base.googleDocs",
+      "typeVersion": 2,
+      "position": [
+        272,
+        144
+      ],
+      "id": "6d1f73aa-4c4d-4a76-8720-7cbfd3910ee0",
+      "name": "Create a document",
+      "credentials": {
+        "googleDocsOAuth2Api": {
+          "id": "8GjC70Kn4QhTDQau",
+          "name": "Google Docs account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "amount": 30
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1088,
+        144
+      ],
+      "id": "202c4093-897b-4dbe-a577-ad75711cb026",
+      "name": "Wait",
+      "webhookId": "53d972e0-0527-4915-b208-dda64f354c91"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        -1408,
+        144
+      ],
+      "id": "37182239-401f-495b-a7e3-769d9e2b7e25",
+      "name": "Loop Over Items1"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1ScB88Iwisf1tsri6HFrki8B_Dp7BHEiuDzbRKshMv04",
+          "mode": "list",
+          "cachedResultName": "job tracker",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ScB88Iwisf1tsri6HFrki8B_Dp7BHEiuDzbRKshMv04/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Página1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ScB88Iwisf1tsri6HFrki8B_Dp7BHEiuDzbRKshMv04/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Job Title ": "={{ $('scraped jobs1').item.json.title }}",
+            "Job Post Link": "={{ $('scraped jobs1').item.json.link }}",
+            "Seniority Level": "={{ $('scraped jobs1').item.json.seniorityLevel }}",
+            "Posted At": "={{ $('scraped jobs1').item.json.postedAt }}",
+            "Company Name": "={{ $('scraped jobs1').item.json.companyName }}",
+            "Company Website": "={{ $('scraped jobs1').item.json.companyWebsite }}",
+            "Salary": "={{ $('scraped jobs1').item.json.salaryInfo[1] }}",
+            "No Aplicants ": "={{ $('scraped jobs1').item.json.applicantsCount }}",
+            "Aplication URL": "={{ $('scraped jobs1').item.json.applyUrl }}",
+            "Description": "={{ $('scraped jobs1').item.json.descriptionText }}",
+            "Resume URL": "=https://docs.google.com/document/d/{{ $json.id }}/edit",
+            "prompt": "={{ $json.prompt }}",
+            "titulo CV": "={{ $json.titulo_cv }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Job Post Link",
+              "displayName": "Job Post Link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Job Title ",
+              "displayName": "Job Title ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Seniority Level",
+              "displayName": "Seniority Level",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Posted At",
+              "displayName": "Posted At",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Company Name",
+              "displayName": "Company Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Company Website",
+              "displayName": "Company Website",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Salary",
+              "displayName": "Salary",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Description",
+              "displayName": "Description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "No Aplicants ",
+              "displayName": "No Aplicants ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Resume URL",
+              "displayName": "Resume URL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Aplication URL",
+              "displayName": "Aplication URL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "prompt",
+              "displayName": "prompt",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "titulo CV",
+              "displayName": "titulo CV",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        880,
+        144
+      ],
+      "id": "6ed02d90-3b5e-4d19-83c9-c4ecf55564f9",
+      "name": "Append row in sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Jh4xXPkp7z0jJIQE",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {
+          "prompt": "Instructions:\n--------------\n{instructions}\n--------------\nCompletion:\n--------------\n{completion}\n--------------\n\nAbove, the Completion did not satisfy the constraints given in the Instructions.\nError:\n--------------\n{error}\n--------------\n\nPlease try again. Please only respond with an answer that satisfies the constraints laid out in the Instructions:"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserAutofixing",
+      "typeVersion": 1,
+      "position": [
+        -272,
+        240
+      ],
+      "id": "7579c8a3-7646-484f-a8e2-04ade2daac88",
+      "name": "Auto-fixing Output Parser",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        -144,
+        336
+      ],
+      "id": "5fd84d16-ba3e-4661-8e09-0ce77e6e77d0",
+      "name": "Groq Chat Model2",
+      "credentials": {
+        "groqApi": {
+          "id": "fnUTh3w95TrIHNlX",
+          "name": "Groq account"
+        }
+      },
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "content": "## first things first\nfirst u have to search and filter your job goal and paste the link here",
+        "height": 272,
+        "width": 400,
+        "color": 2
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -2032,
+        16
+      ],
+      "typeVersion": 1,
+      "id": "bdf0c333-5562-46d0-b163-524c17047af1",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "0b06ba19-8dd5-4551-ad7f-401b9c1392cd",
+              "name": "linkedin search URL",
+              "value": "https://www.linkedin.com/jobs/search/?currentJobId=4353060880&f_PP=104746682&geoId=105871508&keywords=IA&origin=JOB_SEARCH_PAGE_SEARCH_BUTTON&refresh=true&sortBy=R&spellCorrectionEnabled=true",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -1792,
+        96
+      ],
+      "id": "1d397543-2595-437c-80a8-7289cce3f5e2",
+      "name": "linkedin link"
+    },
+    {
+      "parameters": {
+        "content": "## web scraper\nthis guy will do most of the hard work, be aware that u have  5 $ every mouth, but this will do for most of the people so there is no point in pay for it",
+        "height": 272,
+        "width": 416,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1632,
+        16
+      ],
+      "typeVersion": 1,
+      "id": "e84aceb8-a9d5-4323-b30b-76a916ec9179",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "## your CV goes here",
+        "height": 272,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1216,
+        16
+      ],
+      "typeVersion": 1,
+      "id": "c1355887-7b23-4420-844a-ae10edc6edae",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "documentURL": "https://docs.google.com/document/d/14Va-wZIkqUzWoIe2J5dwcHtDqmrbTu_O722rlDEYq5M/edit?tab=t.0"
+      },
+      "type": "n8n-nodes-base.googleDocs",
+      "typeVersion": 2,
+      "position": [
+        -1152,
+        112
+      ],
+      "id": "0b79aa5c-acb9-47a6-b4d6-175d9ea06eab",
+      "name": "user_CV",
+      "credentials": {
+        "googleDocsOAuth2Api": {
+          "id": "8GjC70Kn4QhTDQau",
+          "name": "Google Docs account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## the big filter \nsince web scraping has some limitations, your linkedin algorithm can't help us, so.. the job list will most likely be impregnated by a amalgamation of jobs that doesn't fit your CV at all\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n*the LLM choise*\n\nbtw i am using groq cuz its free, but its kinda bad if u want to use it for multiple jobs at once wich is kinda of the whole point of this project, so u will be better with a payed plan, or u can rely on timeouts.. maybe a CV per 5 minutes or smth, i tried removing this step for less tokens and less timeouts but i ended up with almost 50 IT CV turned into some kind of high tech bartender and my tokens went to trash ;(",
+        "height": 624,
+        "width": 496,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -976,
+        16
+      ],
+      "typeVersion": 1,
+      "id": "682d9fce-97a9-49d7-a699-da67e6c06542",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "content": "## the magic trick\nin this step your CV will be greatly improved for every single job\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nthe LLM can work in 2 ways\n\n\nmy fisrt try was to return the text as mark down and put it inside a doc, it was functional but ugly\n\nlatter i've tried to return a JSON to include all variables on the CV as a html, but i couldnt find any free API that could turn html to pdf, u could try this on your on, but since i've abandoned this strategy long ago i dont have the parser config and the LLM REALLY needed that parser to reinforce the correct JSON return",
+        "height": 624,
+        "width": 720,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -480,
+        16
+      ],
+      "typeVersion": 1,
+      "id": "b611f93e-95be-4dbc-b583-f63c4377023c",
+      "name": "Sticky Note5"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=##Overview\nI'm looking for any IT jobs. Your task is to filter them. Some jobs may not be relevant, which is why I want you to go through each one of them and let me know whether or not its a IT job.\n\n##Context\n\nBelow is my resume\n\n{{ $json.content }}\n\n##Job description.\n\n{{ $('scraped jobs1').item.json.descriptionText }}\n\nRespond in this JSOn format:\n\n{\"verdict\":\"true or false\"}\n\nIf I'm a fit return true\nIf I'm not a fit return false",
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        -944,
+        144
+      ],
+      "id": "daa8bd44-7d33-4f2e-bab2-66c267ddd67b",
+      "name": "LLM_filter",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Prompt: \nreescreva meu currículo inteiramente do zero para corresponder ao título da vaga, descrição da vaga e habilidades exigidas e maximize a nota do curriculo para softwares ATS. \n\nNão reutilize nenhuma frase do meu currículo original — exceto meu nome, dados de contato, links do LinkedIn, educação (nomes de faculdade/escola) e nomes das empresas, maximize o score do ATS\n\nDescrição da vaga:\n{{ $('scraped jobs1').item.json.descriptionText }}\n\nInstruções:\n\nMeu currículo antigo (Use apenas como referência, não reutilize):\n\n{{ $json.content }}\n\nInstruções:\n\nExtraia todos os dados pessoais (nome, endereço, telefone, email, LinkedIn), educação (nomes de faculdade/escola) e nomes das empresas do meu currículo original.\n\nCrie um currículo totalmente novo, profissional e otimizado para ATS, adaptado para a vaga.\n\nIncorpore palavras-chave relevantes do título da vaga, descrição e habilidades em:\n\nResumo profissional\n\nSeção de habilidades\n\nBullet points da experiência profissional\n\nNão reutilize nenhuma frase do currículo antigo — apenas extraia os dados brutos.\n\nFormate o currículo para ser:\n\nLimpo e fácil de ler (layout profissional)\n\nBaseado em bullet points na experiência\n\nEstruturado de forma consistente com verbos de ação fortes\n\nUse explicitamente as habilidades da vaga dentro de cada bullet point da experiência profissional, alinhando cada tarefa com as competências exigidas.\n\nExpanda cada bullet point para fornecer conteúdo mais detalhado e orientado a resultados.\n\nDestaque palavras-chave da descrição da vaga e das habilidades quando apropriado para melhorar o ranking em sistemas ATS.\n\nO resultado deve seguir estritamente este formato:\n\n[Nome Completo]\nTelefone: [Número de Telefone] | Email: [Endereço de Email] | LinkedIn: [URL do LinkedIn] | GitHub: [URL do GitHub]\n\nResumo Profissional\n\n[Resumo atualizado adaptado ao título e à descrição da vaga]\n\nEducação\n\n[Graduação]\n[Nome da Faculdade] | [Localização] | [Data de Início] - [Data de Conclusão]\n\n[Ensino Escolar]\n[Nome da Escola] | [Localização] | [Data de Início] - [Data de Conclusão]\n\nExperiência Profissional\n\n[Nome da Empresa] | [Localização] | [Cargo] | [Data de Início] - [Data de Término]\n\n[Bullet point atualizado 1]\n\n[Bullet point atualizado 2]\n\n[Bullet point atualizado 3]\n\n[Bullet point atualizado 4]\n\n[Nome da Empresa] | [Localização] | [Cargo] | [Data de Início] - [Data de Término]\n\n[Bullet point atualizado 1]\n\n[Bullet point atualizado 2]\n\n[Bullet point atualizado 3]\n\nHabilidades\nProjetos\n\n[Título do Projeto]\n\n[Descrição do projeto com ferramentas utilizadas e resultados]\n\n[Título do Projeto]\n\n[Descrição do projeto com ferramentas utilizadas e resultados]\n\nNão quero que nenhum outro conteúdo seja adicionado, como introduções ou explicações ao final.\n\nATENÇÃO: Este currículo será adicionado a um google doc, portanto, escreva-o em formato HTML para que eu possa copiar e colar facilmente.",
+        "hasOutputParser": true,
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        -400,
+        112
+      ],
+      "id": "81098b0f-cb31-4e9e-b1c9-a61c809f8a97",
+      "name": "LLM CV adaptation"
+    },
+    {
+      "parameters": {
+        "content": "##data visualisation\nthere is a lot of ways to deal with it, but i like to add all the data i want in a google sheets, u can put the LLM CV return in a google docs, get it link and append to a roll on google sheets or turn your doc into pdf using google drive api, and append the link on the google sheets",
+        "height": 624,
+        "width": 1024,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        240,
+        16
+      ],
+      "typeVersion": 1,
+      "id": "af6fa2ea-63ea-46e4-bbb5-1bc789b57bb1",
+      "name": "Sticky Note6"
+    },
+    {
+      "parameters": {
+        "content": "## V1\n",
+        "height": 272,
+        "width": 214
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -2240,
+        16
+      ],
+      "typeVersion": 1,
+      "id": "a05cbc2c-e375-4a57-bb6a-4c9c2ef26433",
+      "name": "Sticky Note7"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -2192,
+        112
+      ],
+      "id": "a7420f74-266e-4f21-a4ab-437bfdc5c2bb",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "operation": "Run actor and get dataset",
+        "actorId": {
+          "__rl": true,
+          "value": "hKByXkMQaC5Qt9UMN",
+          "mode": "list",
+          "cachedResultName": "Linkedin Jobs Scraper (curious_coder/linkedin-jobs-scraper)",
+          "cachedResultUrl": "https://console.apify.com/actors/hKByXkMQaC5Qt9UMN/input"
+        },
+        "customBody": "={\n  \"count\": 100,\n  \"scrapeCompany\": true,\n  \"splitByLocation\": false,\n  \"splitCountry\": \"BR\",\n  \"urls\": [\n    \"{{ $json['linkedin search URL'] }}\"\n  ]\n} ",
+        "timeout": {}
+      },
+      "type": "@apify/n8n-nodes-apify.apify",
+      "typeVersion": 1,
+      "position": [
+        -1584,
+        144
+      ],
+      "id": "01022d64-474d-4ba3-8abf-705b8eb782bc",
+      "name": "scraped jobs1",
+      "credentials": {
+        "apifyApi": {
+          "id": "Ea8JIFNypYXM9IbJ",
+          "name": "Apify account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "PATCH",
+        "url": "=https://www.googleapis.com/upload/drive/v3/files/{{ $json.id }}? uploadType=media",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleDocsOAuth2Api",
+        "sendHeaders": true,
+        "specifyHeaders": "json",
+        "jsonHeaders": "{\n  \"content-type\":\"text/html\"\n}",
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "text/html",
+        "body": "={{ $('LLM CV adaptation').item.json.text }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        544,
+        144
+      ],
+      "id": "9341d516-93dd-4436-bb8c-60e1f83deeb9",
+      "name": "put text on docs",
+      "credentials": {
+        "googleDocsOAuth2Api": {
+          "id": "8GjC70Kn4QhTDQau",
+          "name": "Google Docs account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "LLM_filter",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter": {
+      "main": [
+        [
+          {
+            "node": "LLM CV adaptation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "LLM CV adaptation",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a document": {
+      "main": [
+        [
+          {
+            "node": "put text on docs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items1": {
+      "main": [
+        [],
+        [
+          {
+            "node": "user_CV",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet1": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Auto-fixing Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "LLM CV adaptation",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Auto-fixing Output Parser",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "linkedin link": {
+      "main": [
+        [
+          {
+            "node": "scraped jobs1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "user_CV": {
+      "main": [
+        [
+          {
+            "node": "LLM_filter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "LLM_filter": {
+      "main": [
+        [
+          {
+            "node": "Filter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "LLM CV adaptation": {
+      "main": [
+        [
+          {
+            "node": "Create a document",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "linkedin link",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "scraped jobs1": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "put text on docs": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "24dff747-959c-40e4-96ec-0ecce52d8ed0",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "bcd410a5f5ffb0e6abccc7afdf798263d0b934d5ec1102f5b86633b489538e76"
+  },
+  "id": "1FiWnMawPMQbpfON",
+  "tags": []
+}
